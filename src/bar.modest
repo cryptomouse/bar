@@ -6,6 +6,8 @@ include "libc/stdio"
 include "libc/string"
 
 import "fs"
+import "lightfood/datetime"
+
 
 //  BAR file layout:
 //
@@ -51,6 +53,7 @@ const archiveHeaderMagic = ArchiveHeaderMagic 0x12abcdef
 type ArchiveHeader = {
 	magic: ArchiveHeaderMagic
 	version: Version
+	created: datetime.DateTime
 }
 
 type SectionHeaderMagic = @branded Word32
@@ -64,6 +67,7 @@ type SectionHeader = {
 	type: SectionType
 	size: Nat64	    // file data size in bytes
 	nameLen: Nat16  // filename characters count (without '\0')
+	created: datetime.DateTime
 }
 
 
@@ -153,6 +157,7 @@ func append (afp: *File, filename: *Str8) -> Unit {
 
 
 public func cmdDelete (name: *Str8, files: *[]*Str8) -> Unit {
+	Unit name
 	printf("cmdDelete():\n")
 	var i: Int32 = 0
 	while true {
@@ -167,6 +172,7 @@ public func cmdDelete (name: *Str8, files: *[]*Str8) -> Unit {
 
 
 public func cmdExtract (name: *Str8, onlyfiles: *[]*Str8) -> Unit {
+	Unit name
 	printf("cmdExtract('%s')\n", name)
 
 	let ax = openArchive(name, "rb")
